@@ -9,6 +9,7 @@ import {
   BeforeInsert,
   Unique,
   OneToOne,
+  OneToMany,
 } from 'typeorm';
 import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
@@ -16,6 +17,7 @@ import { Role } from '../entity/role.entity';
 import { Etudiant } from '../etudiant/etudiant.entity';
 import Company from '../company/company.entity';
 import { AuditableEntity } from '../entity/auditable.entity';
+import { Message } from '../chat/message.entity';
 
 @Entity('user')
 @Unique('UQ_USERS_EMAIL', ['email'])
@@ -77,4 +79,14 @@ export class User extends AuditableEntity {
   @Exclude()
   @Column({ nullable: true, type: 'timestamp' })
   resetPasswordExpires: Date | null;
+
+  // Relations inverses de la messagerie : jamais chargées par défaut ni
+  // documentées dans Swagger (évite une référence circulaire User <-> Message).
+  @ApiHideProperty()
+  @OneToMany(() => Message, (msg) => msg.sender)
+  sentMessages: Message[];
+
+  @ApiHideProperty()
+  @OneToMany(() => Message, (msg) => msg.recipient)
+  receivedMessages: Message[];
 }

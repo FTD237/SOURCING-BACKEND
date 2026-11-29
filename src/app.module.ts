@@ -20,6 +20,8 @@ import { NotificationModule } from './notifications/notification.module';
 import { buildDatabaseOptions, getAppEnv } from './config/database.config';
 import { EvaluationModule } from './evaluation/evaluation.module';
 import { StatisticsModule } from './statistics/statistics.module';
+import { ChatModule } from './chat/chat.module';
+import { RendezVousModule } from './rendez-vous/rendez-vous.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 
@@ -77,6 +79,8 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
     NotificationModule,
     EvaluationModule,
     StatisticsModule,
+    ChatModule,
+    RendezVousModule,
   ],
 })
 export class AppModule {}
